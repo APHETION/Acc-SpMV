@@ -482,7 +482,7 @@ static void runAccSpmv(int m, int n, int nnz,
 
     std::cout << "elapsed=" << elapsedMs / 1000.0 << std::endl;
 
-    // --- 7. 清理 ---
+    // --- 7. Cleanup ---
     CUDA_CHECK(cudaFree(dRowInd));  CUDA_CHECK(cudaFree(dTileCol));
     CUDA_CHECK(cudaFree(dValues));  CUDA_CHECK(cudaFree(dX));
     CUDA_CHECK(cudaFree(dY));       CUDA_CHECK(cudaFree(dBitmask));
@@ -577,8 +577,8 @@ int main(int argc, char* argv[])
 {
     if (argc < 2) {
         std::cerr << "Usage: " << argv[0] << " <input.mtx> [tile-info.txt] [vector.txt]\n";
-        std::cerr << "  Acc-SpMV (nnz <= 1,000,000): 需要 tile 文件和向量文件\n";
-        std::cerr << "  CSR5 (nnz > 1,000,000): 不需要额外文件\n";
+        std::cerr << "  Acc-SpMV (nnz <= 1,000,000): requires tile-info and vector files\n";
+        std::cerr << "  CSR5 (nnz > 1,000,000): no extra files required\n";
         return 1;
     }
 
